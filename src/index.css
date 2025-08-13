@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Hindari zooming/scrolling skala */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.app-container {
+  background-image: url('./assets/home.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100vw;
+  height: 100vh;
+  user-select: none;            /* Cegah seleksi */
+  -webkit-user-drag: none;      /* Cegah drag image di Safari */
+  overscroll-behavior: none;    /* Hindari scroll zoom pada mobile */
+  transform: scale(1);          /* Hindari zoom */
+}
+
+.app-container2 {
+  background-image: url('./assets/bagroundsemua.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100vw;
+  height: 100vh;
+  user-select: none;
+  -webkit-user-drag: none;
+  overscroll-behavior: none;
+  transform: scale(1);
+}
+
+.app-container3 {
+  background-image: url('./assets/homebermain.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100vw;
+  height: 100vh;
+  user-select: none;
+  -webkit-user-drag: none;
+  overscroll-behavior: none;
+  transform: scale(1);
+}
+
+/* Overlay peringatan saat mode portrait (khusus mobile) */
+#rotate-notice {
+  position: fixed;
+  inset: 0;
+  background-color: #deb887; /* Sesuaikan warna latar */
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: black;
+  user-select: none;
+}
+
+/* Tampilkan overlay hanya saat orientasi portrait */
+@media screen and (orientation: portrait) {
+  #rotate-notice {
+    display: flex;
+  }
+}
